@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Cheboi Kiptoo — Automotive & Creative Technician</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D0D0D;
+    --panel: #17181B;
+    --panel-2: #1D1F23;
+    --blue: #1D72F5;
+    --blue-dim: rgba(29,114,245,0.14);
+    --amber: #F2A93B;
+    --paper: #F4F7FF;
+    --line: rgba(244,247,255,0.09);
+    --text: #F4F7FF;
+    --text-dim: rgba(244,247,255,0.58);
+    --text-faint: rgba(244,247,255,0.36);
+    --radius: 14px;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Rajdhani', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height:1.55;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(29,114,245,0.10), transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(242,169,59,0.05), transparent 45%);
+  }
+
+  /* carbon fiber texture */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 6px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 6px);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ position:relative; z-index:1; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--blue);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px; border-radius:50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px var(--blue), 0 0 2px var(--blue);
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(13,13,13,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    font-family: var(--display);
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:0.02em;
+  }
+  .logo span{ color: var(--blue); }
+  .nav-links{
+    display:flex; gap:32px;
+    font-size:14px; font-weight:500;
+    color: var(--text-dim);
+  }
+  .nav-links a{ transition: color 0.2s; position:relative; }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-links a:focus-visible, .btn:focus-visible, .gauge-card:focus-visible{
+    outline: 2px solid var(--blue); outline-offset:3px;
+  }
+  .nav-cta{
+    font-family: var(--mono); font-size:12px;
+    border:1px solid var(--blue); color: var(--blue);
+    padding:8px 16px; border-radius:8px;
+    letter-spacing:0.05em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover{ background: var(--blue-dim); }
+  .nav-toggle{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100svh;
+    display:flex; align-items:center;
+    padding:140px 0 80px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-family: var(--display);
+    font-weight:700;
+    font-size:clamp(40px, 6vw, 72px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .hl{ color: var(--blue); }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:17px;
+    color: var(--text-dim);
+    max-width:480px;
+  }
+  .hero-cta{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--mono); font-size:13px;
+    padding:13px 22px; border-radius:9px;
+    letter-spacing:0.03em;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary{ background: var(--blue); color:#04060c; font-weight:500; }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow:0 8px 24px rgba(29,114,245,0.35); }
+  .btn-ghost{ border:1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--blue); }
+
+  .readout-row{
+    display:flex; gap:26px; margin-top:44px;
+    font-family: var(--mono); font-size:12px; color: var(--text-faint);
+  }
+  .readout-row b{
+    display:block; font-size:22px; color: var(--text); font-family: var(--display); font-weight:700;
+  }
+
+  /* instrument cluster */
+  .cluster{
+    position:relative;
+    aspect-ratio:1;
+    max-width:400px; margin:0 auto;
+  }
+  .cluster svg{ width:100%; height:100%; }
+  .needle{
+    transform-origin: 200px 200px;
+    animation: sweep 2.4s cubic-bezier(.2,.9,.25,1) forwards;
+  }
+  @keyframes sweep{
+    0%{ transform: rotate(-130deg); }
+    60%{ transform: rotate(48deg); }
+    100%{ transform: rotate(28deg); }
+  }
+  @media (prefers-reduced-motion: reduce){ .needle{ animation:none; transform: rotate(28deg); } }
+  .cluster-label{
+    position:absolute; bottom:8%; left:50%; transform:translateX(-50%);
+    text-align:center;
+    font-family: var(--mono); font-size:11px; letter-spacing:0.15em;
+    color: var(--text-faint); text-transform:uppercase;
+  }
+  .cluster-label b{ display:block; color: var(--blue); font-size:26px; font-family:var(--display); letter-spacing:0; margin-bottom:2px; }
+
+  /* ===== SECTION HEAD ===== */
+  .section-head{ margin-bottom:48px; max-width:600px; }
+  .section-head h2{
+    font-family: var(--display); font-weight:700;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing:-0.01em;
+  }
+  .section-head p{ color: var(--text-dim); margin-top:12px; font-size:15.5px; }
+  section.pad{ padding:110px 0; }
+  .divider{ border-top:1px solid var(--line); }
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid; grid-template-columns: 0.9fr 1.1fr; gap:60px; align-items:start;
+  }
+  .about-text p{ color: var(--text-dim); font-size:15.5px; margin-bottom:16px; }
+  .about-text p b{ color: var(--text); font-weight:600; }
+  .tags{ display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
+  .tag{
+    font-family: var(--mono); font-size:11.5px;
+    border:1px solid var(--line); border-radius:20px;
+    padding:6px 13px; color: var(--text-dim);
+  }
+  .id-card{
+    background: linear-gradient(155deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding:26px;
+    font-family: var(--mono); font-size:12.5px;
+  }
+  .id-card .row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--line); }
+  .id-card .row:last-child{ border-bottom:none; }
+  .id-card .row span:first-child{ color: var(--text-faint); }
+  .id-card .row span:last-child{ color: var(--text); text-align:right; }
+  .id-card .head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid var(--line);
+  }
+  .id-card .head b{ color:var(--blue); letter-spacing:0.1em; }
+  .status-dot{ width:8px; height:8px; border-radius:50%; background:#3ED598; box-shadow:0 0 8px #3ED598; display:inline-block; margin-right:6px; }
+
+  /* ===== SKILLS / GAUGES ===== */
+  .gauge-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:18px;
+  }
+  .gauge-card{
+    background: rgba(244,247,255,0.03);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding:22px 20px;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .gauge-card:hover{ border-color: rgba(29,114,245,0.5); transform: translateY(-3px); }
+  .gauge-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .gauge-top h3{ font-family: var(--display); font-weight:600; font-size:16px; }
+  .gauge-top span{ font-family: var(--mono); font-size:11px; color: var(--blue); }
+  .arc-wrap{ position:relative; height:8px; border-radius:6px; background: rgba(244,247,255,0.07); overflow:hidden; margin-bottom:10px; }
+  .arc-fill{ position:absolute; inset:0; width:0%; border-radius:6px; background: linear-gradient(90deg, var(--blue), #57A0FF); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .gauge-card.visible .arc-fill{ width: var(--pct); }
+  .gauge-note{ font-size:12.5px; color: var(--text-faint); }
+
+  /* ===== SERVICES ===== */
+  .service-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; }
+  .service-card{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding:28px 24px;
+    position:relative;
+  }
+  .service-card .num{ font-family: var(--mono); font-size:11px; color: var(--text-faint); }
+  .service-card h3{ font-family: var(--display); font-size:19px; font-weight:600; margin:12px 0 10px; }
+  .service-card p{ color: var(--text-dim); font-size:14px; }
+
+  /* ===== WORK ===== */
+  .work-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:22px; }
+  .work-card{
+    background: linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+  }
+  .work-thumb{
+    height:170px;
+    background:
+      repeating-linear-gradient(135deg, rgba(29,114,245,0.10) 0 2px, transparent 2px 14px),
+      linear-gradient(135deg, #11141c, #0a0c11);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); color: var(--text-faint); font-size:12px; letter-spacing:0.1em;
+    border-bottom:1px solid var(--line);
+  }
+  .work-body{ padding:22px 24px; }
+  .work-body .tagline{ font-family:var(--mono); font-size:11px; color:var(--blue); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; }
+  .work-body h3{ font-family: var(--display); font-size:19px; font-weight:600; margin-bottom:8px; }
+  .work-body p{ color: var(--text-dim); font-size:14px; }
+
+  /* ===== CONTACT ===== */
+  .contact-panel{
+    background: linear-gradient(155deg, rgba(29,114,245,0.08), rgba(244,247,255,0.02));
+    border:1px solid var(--line);
+    border-radius: 20px;
+    padding:56px 48px;
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;
+  }
+  .contact-panel h2{ font-family: var(--display); font-size:clamp(28px,4vw,38px); font-weight:700; line-height:1.1; }
+  .contact-panel p{ color: var(--text-dim); margin-top:14px; font-size:15px; max-width:380px; }
+  .contact-links{ display:flex; flex-direction:column; gap:14px; }
+  .contact-link{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 20px; border:1px solid var(--line); border-radius:10px;
+    font-family: var(--mono); font-size:13px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover{ border-color: var(--blue); background: var(--blue-dim); }
+  .contact-link .arrow{ color: var(--blue); }
+
+  footer{
+    padding:32px 0 44px;
+    text-align:center;
+    color: var(--text-faint);
+    font-family: var(--mono); font-size:12px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .cluster{ max-width:280px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .gauge-grid{ grid-template-columns: repeat(2,1fr); }
+    .service-grid{ grid-template-columns:1fr; }
+    .work-grid{ grid-template-columns:1fr; }
+    .contact-panel{ grid-template-columns:1fr; padding:36px 26px; }
+    .readout-row{ gap:18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">A<span>.</span>CK</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+    </nav>
+    <a href="#contact" class="nav-cta">GET IN TOUCH</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Eldoret, Kenya · Available for freelance</div>
+      <h1>Anthony Cheboi<br><span class="hl">Kiptoo.</span></h1>
+      <p class="lede">Automotive engineer turned multidisciplinary creative — I build, shoot, edit, and write across the East African automotive world, and bring the same precision to design and digital work.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">VIEW THE WORK →</a>
+        <a href="#contact" class="btn btn-ghost">START A PROJECT</a>
+      </div>
+      <div class="readout-row">
+        <div><b>8+</b>DISCIPLINES</div>
+        <div><b>KE</b>MARKET FOCUS</div>
+        <div><b>AI</b>-ASSISTED WORKFLOW</div>
+      </div>
+    </div>
+
+    <div class="cluster" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="188" fill="none" stroke="rgba(244,247,255,0.08)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(244,247,255,0.06)" stroke-width="1"/>
+        <g stroke="rgba(244,247,255,0.25)" stroke-width="2">
+          <!-- tick marks -->
+          <g id="ticks"></g>
+        </g>
+        <path d="M 70 290 A 160 160 0 1 1 330 290" fill="none" stroke="rgba(29,114,245,0.18)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 70 290 A 160 160 0 0 1 230 63" fill="none" stroke="#1D72F5" stroke-width="10" stroke-linecap="round"/>
+        <line x1="200" y1="200" x2="200" y2="65" stroke="#F4F7FF" stroke-width="4" stroke-linecap="round" class="needle"/>
+        <circle cx="200" cy="200" r="14" fill="#0D0D0D" stroke="#1D72F5" stroke-width="3"/>
+      </svg>
+      <div class="cluster-label"><b>MULTI-SKILL</b>CAPABILITY INDEX</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad divider" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="eyebrow">Profile</div>
+      <p>I trained in <b>automotive engineering</b> at Moiben Technical and Vocational College, and that's still the lens I bring to everything else I do — systems thinking, attention to tolerance, and a bias toward things that actually work.</p>
+      <p>Alongside that, I've built out a full creative and digital toolkit: <b>graphic design, video editing, car photography, carpentry, and painting</b>, plus a growing freelance writing practice focused on the automotive and mobility space in Kenya and East Africa.</p>
+      <p>I'm also building online income through freelance platforms, using <b>AI tools and prompt engineering</b> to move faster without cutting corners on quality.</p>
+      <div class="tags">
+        <span class="tag">Automotive Engineering</span>
+        <span class="tag">Graphic Design</span>
+        <span class="tag">Video Editing</span>
+        <span class="tag">Social Media Mgmt</span>
+        <span class="tag">Car Photography</span>
+        <span class="tag">Carpentry & Painting</span>
+        <span class="tag">Freelance Writing</span>
+        <span class="tag">AI / Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="id-card">
+      <div class="head"><b>TECHNICIAN ID</b><span><span class="status-dot"></span>ACTIVE</span></div>
+      <div class="row"><span>NAME</span><span>Anthony C. Kiptoo</span></div>
+      <div class="row"><span>BASE</span><span>Eldoret, Kenya</span></div>
+      <div class="row"><span>TRAINING</span><span>Moiben Technical &amp; VC</span></div>
+      <div class="row"><span>MARKET</span><span>East Africa / Automotive</span></div>
+      <div class="row"><span>SOCIAL</span><span>@Antohny_gb</span></div>
+      <div class="row"><span>STATUS</span><span>Open to freelance work</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad divider" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Capability readout</div>
+      <h2>Skills, dashboard-style.</h2>
+      <p>Each gauge is a real working discipline, not a hobby line-item.</p>
+    </div>
+    <div class="gauge-grid">
+      <div class="gauge-card" style="--pct:92%"><div class="gauge-top"><h3>Automotive Eng.</h3><span>92%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Diagnostics, systems, technical drawing</div></div>
+      <div class="gauge-card" style="--pct:88%"><div class="gauge-top"><h3>Graphic Design</h3><span>88%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Brand kits, flyers, social assets</div></div>
+      <div class="gauge-card" style="--pct:85%"><div class="gauge-top"><h3>Video Editing</h3><span>85%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Reels, promos, automotive content</div></div>
+      <div class="gauge-card" style="--pct:90%"><div class="gauge-top"><h3>Car Photography</h3><span>90%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Listings, editorial, dealership shoots</div></div>
+      <div class="gauge-card" style="--pct:80%"><div class="gauge-top"><h3>Social Media Mgmt</h3><span>80%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Content strategy &amp; growth, X/Twitter</div></div>
+      <div class="gauge-card" style="--pct:78%"><div class="gauge-top"><h3>Freelance Writing</h3><span>78%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Automotive &amp; mobility, East Africa</div></div>
+      <div class="gauge-card" style="--pct:75%"><div class="gauge-top"><h3>Carpentry &amp; Paint</h3><span>75%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Hands-on build &amp; finish work</div></div>
+      <div class="gauge-card" style="--pct:87%"><div class="gauge-top"><h3>AI &amp; Prompting</h3><span>87%</span></div><div class="arc-wrap"><div class="arc-fill"></div></div><div class="gauge-note">Workflow tools, prompt engineering</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad divider" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What I offer</div>
+      <h2>Services built around your build.</h2>
+      <p>Pick one discipline or bundle a few — most clients need more than one.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="num">01</div>
+        <h3>Automotive Content &amp; Photography</h3>
+        <p>Car listing shoots, dealership content, and technical automotive write-ups for the Kenyan market.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">02</div>
+        <h3>Brand &amp; Social Design</h3>
+        <p>Flyers, brand kits, and a full month of ready-to-post social content — designed, written, scheduled.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">03</div>
+        <h3>Video &amp; Reels Editing</h3>
+        <p>Promo edits and short-form video for car dealers, garages, and mobility brands.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">04</div>
+        <h3>Social Media Management</h3>
+        <p>Full-cycle X/Twitter growth strategy: content rotation, engagement, and voice that doesn't sound like a beginner.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">05</div>
+        <h3>Technical &amp; Freelance Writing</h3>
+        <p>Automotive explainers, EV/hybrid deep dives, and mobility journalism for East African audiences.</p>
+      </div>
+      <div class="service-card">
+        <div class="num">06</div>
+        <h3>Woodwork &amp; Finish</h3>
+        <p>Carpentry and painting for custom builds — practical craft, engineer-level precision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad divider" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Selected work</div>
+      <h2>Recent builds &amp; briefs.</h2>
+      <p>A snapshot of real client work across design and automotive content.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-thumb">GO-WHEELS · FLYER</div>
+        <div class="work-body">
+          <div class="tagline">Client work · Brand design</div>
+          <h3>Go-Wheels Car Rentals</h3>
+          <p>Promotional flyer design for a car rental brand — clean layout, brand-first color use, built to convert on social.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb">X / TWITTER · CONTENT</div>
+        <div class="work-body">
+          <div class="tagline">Ongoing · Social strategy</div>
+          <h3>@Antohny_gb Content Engine</h3>
+          <p>A rotating content strategy across AI tips, freelance journey posts, and East African automotive insight — built to lead with value.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb">EV / HYBRID · RESEARCH</div>
+        <div class="work-body">
+          <div class="tagline">Deep dive · Technical writing</div>
+          <h3>EV &amp; Hybrid Battery Systems</h3>
+          <p>Advanced self-directed research into cell chemistry, BMS architecture, and pack design — feeding future technical content.</p>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb">PORTFOLIO · PDF</div>
+        <div class="work-body">
+          <div class="tagline">Personal · Brand system</div>
+          <h3>Freelance Portfolio Pack</h3>
+          <p>A branded PDF portfolio built for Upwork, Fiverr, and Contra pitches — consistent color system, real work samples.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <div class="eyebrow">Let's build something</div>
+        <h2>Got a brief? Send it my way.</h2>
+        <p>Whether it's a shoot, a video, a full content month, or something across a few disciplines at once — happy to talk it through.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="https://x.com/Antohny_gb" target="_blank" rel="noopener">
+          <span>X (Twitter) — @Antohny_gb</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-link" href="mailto:hello@example.com">
+          <span>Email — hello@example.com</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-link" href="#work">
+          <span>See full work archive</span><span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 ANTHONY CHEBOI KIPTOO · ELDORET, KENYA · BUILT WITH PRECISION
+</footer>
+
+<script>
+  // tick marks for gauge
+  (function(){
+    const ticksGroup = document.getElementById('ticks');
+    const cx = 200, cy = 200, r1 = 172, r2 = 184;
+    for(let i=0;i<=20;i++){
+      const angle = (-130 + i*13) * Math.PI/180;
+      const x1 = cx + r1*Math.sin(angle), y1 = cy - r1*Math.cos(angle);
+      const x2 = cx + r2*Math.sin(angle), y2 = cy - r2*Math.cos(angle);
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+      ticksGroup.appendChild(line);
+    }
+  })();
+
+  // reveal gauges on scroll
+  const gauges = document.querySelectorAll('.gauge-card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.3 });
+  gauges.forEach(g=>io.observe(g));
+</script>
+
+</body>
+</html>
